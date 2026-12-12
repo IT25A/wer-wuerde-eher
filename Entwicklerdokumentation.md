@@ -47,8 +47,7 @@ npm run dev
 # SvelteKit
 
 SvelteKit ist ein Fullstack Framework, welches auf Svelte aufbaut. <br>
-Svelte ist ein Frontend-Framework. Anders als bei React schreibt man Svelte-Code, welcher am Ende zu "normalem" Javascript, HTML und CSS kompiliert wird.\
-Sveltekit ist ein Fullstack Framework, welches darauf ausgelegt ist, Svelte für's Frontend zu verwenden.
+Svelte ist ein Frontend-Framework. Anders als bei React schreibt man Svelte-Code, welcher am Ende zu "normalem" Javascript, HTML und CSS kompiliert wird.
 
 - [Svelte Dokumentation](https://svelte.dev/docs)
 - [Sveltekit Dokumentation](https://svelte.dev/docs/kit/introduction)
@@ -95,7 +94,7 @@ In der aktuellen Version ist dieses nicht geschützt und ist absichtlich mit dep
 
 Für den Online-Multiplayer wird [Socket.io](https://socket.io/docs/v4/) verwendet.<br>
 Socket.io erlaubt Echtzeit Kommunikation von Geräten. Wir hatten uns sowohl Websockets, als auch Socket.io angeschaut.<br>
-Letzlich haben wir uns für Socket.io entschieden, weil es viele Dinge Features, die man bei Websockets manuell implementieren muss, bereits mitliefert.<br>
+Letzlich haben wir uns für Socket.io entschieden, weil es viele Features, die man bei Websockets manuell implementieren muss, bereits mitliefert.<br>
 Dazu gehören vor allem _Reconnection und User-Räume_.<br>
 <br>
 Das Herzstück bildet [socket-store.ts](src\lib\socket-store.ts)
