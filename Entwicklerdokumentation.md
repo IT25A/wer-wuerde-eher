@@ -14,7 +14,7 @@ Eine bereits gehostete Instanz kann man sich [hier](https://wer-wuerde-eher.apps
 <br>
 
 # Technologien und Voraussetzungen
->*damit die Referenzen zu Dateien funktionieren muss diese .md Datei im Projektordner liegen 
+>*damit die Referenzen zu Dateien funktionieren muss die .md Datei im Projektordner liegen. Da die Abgabe keine Markdown Dateien unterstützt haben wir ihnen die Datei per Mail nochmal als .md geschickt. 
 ## Tech Stack
 
 - Framework: SvelteKit
