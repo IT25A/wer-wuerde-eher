@@ -14,7 +14,7 @@ Eine bereits gehostete Instanz kann man sich [hier](https://wer-wuerde-eher.apps
 <br>
 
 # Technologien und Voraussetzungen
-
+>*damit die Referenzen zu Dateien funktionieren muss diese .md Datei im Projektordner liegen 
 ## Tech Stack
 
 - Framework: SvelteKit
@@ -106,3 +106,27 @@ Ein großer Teil des Stylings ist in [shellshockTheme.css](src/lib/themes/shells
 Der Name kommt daher, dass zwischendrin überlegt wurde mehrere Themes bereitzustellen, wo wir uns aus Zeitgründen gegen entschieden haben.<br>
 Der Rest des Stylings ist in den jeweiligen Pages und Komponenten in einem `<style>` Tag deklariert.<br>
 Aus Lesbarkeitsgründen haben wir uns gegen Tailwind entschieden.
+
+# Logik
+## "nur Fragen" Modus
+Dieser Modus ist recht simpel, [loadDeck()](src/routes/nurFragen/+page.svelte#17) ruft die API in [game/questions](src/routes/api/game/questions/+server.ts) auf und zeigt die Fragen als einfachen Text an.
+## Hot Seat
+Die [Hot Seat Seite](src\routes\hotseat\+page.svelte) ist in mehrere Komponenten aufgeteilt, welche die einzelnen Zustände darstellen.<br>
+Die Logik des Hot Seats liegt in [game.svelte.ts](src\lib\game.svelte.ts).<br>
+Sie nutzt die gleiche [API](src/routes/api/game/questions/+server.ts) wie der nur-Fragen Modus.
+
+## Online Modus
+Der Online Modus nutzt Socket.io und verwendet die gleiche [API](src/routes/api/categories/+server.ts) für die Fragen, wie die andern Modi.
+
+### Client
+Die [Online Seite](src/routes/online/+page.svelte) ist wie beim Hot Seat in Komponenten aufgeteilt, die die einzelnen Zustände anzeigen.
+
+### Game-Server
+Die Server Logik liegt unter [server/src](/server/src/).
+
+- [socket.ts](server/src/socket.ts): Nimmt die Events der Clients entgegen, prüft sie und verteilt das Ergebnis an den Raum
+- [room-store.ts](server/src/room-store.ts): Verwaltet die Räume mit Raum-Code, Spielern und Host
+- [game-store.ts](server/src/game-store.ts): Enthält den Spielablauf mit Fragen, Stimmen und Runden
+- [attach.ts](server/src/attach.ts): Hängt Socket.io an den HTTP-Server der Webseite
+- [prod.ts](server/src/prod.ts): Startet die gebaute Webseite zusammen mit dem Game-Server
+
